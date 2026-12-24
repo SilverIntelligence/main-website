@@ -1,3 +1,4 @@
+import Spot from '@/components/Spot';
 import Stories from '@/components/Stories';
 import Market from '@/components/Market';
 export const revalidate = 3600;
@@ -24,6 +25,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Spot />
       <div className="wrap blockspace">
         <small>r/Wallstreetsilver</small>
         <h2>Inside the community</h2>

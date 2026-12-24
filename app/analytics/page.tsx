@@ -1,6 +1,6 @@
 import Market from '@/components/Market';
 export const revalidate = 3600;
-import Ratio from '@/components/Ratio';
+import Spot from '@/components/Spot';
 
 import { Join } from '@/components/Join';
 import { generateMetadata } from '@/lib/og';
@@ -14,9 +14,9 @@ export default function Page() {
     <div className="wrap reading">
       <small>Wall Street Silver</small>
       <h1>Silver analytics</h1>
+      <Spot calculator />
+      <h2>Silver futures positioning</h2>
       <Market history />
-      <h2>Gold-to-silver ratio</h2>
-      <Ratio />
       <div className="actions">
         <Join />
       </div>

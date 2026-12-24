@@ -1,11 +1,22 @@
 'use client';
 import { useState } from 'react';
-export default function Ratio() {
+export default function Ratio({ pair }: { pair?: { gold: number; silver: number } }) {
   const [gold, g] = useState('');
   const [silver, s] = useState('');
   const value = Number(gold) / Number(silver);
   return (
     <>
+      {pair && (
+        <button
+          className="join"
+          onClick={() => {
+            g(String(pair.gold));
+            s(String(pair.silver));
+          }}
+        >
+          Use current prices ↓
+        </button>
+      )}
       <p>
         Enter prices per troy ounce in the same currency at the same time. The result shows how many
         ounces of silver equal one ounce of gold.

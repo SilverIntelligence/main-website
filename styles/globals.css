@@ -403,3 +403,44 @@ main > .mx-auto {
     margin-left: auto;
   }
 }
+.spot {
+  background: #0e1722;
+  border-bottom: 1px solid var(--line);
+}
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 26px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.quotes > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.quotes strong {
+  color: #edf3f8;
+  font:
+    500 clamp(18px, 2vw, 25px) 'IBM Plex Mono',
+    monospace;
+}
+.quotes time {
+  font-size: 13px;
+  color: var(--gold);
+}
+.quotes a,
+.quotes .fresh {
+  color: #78d6e8;
+}
+.quotes a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 850px) {
+  .quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+}
