@@ -19,3 +19,7 @@ Use Node 22 or 24. Run `npm ci`, then `npm run dev`. No market credentials are r
 Install Chromium with `npx playwright install chromium`. Run `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`, then `npm test`. Playwright starts the production server on port 3000. Review the mobile and desktop captures in test-results. Automated accessibility checks cover sitemap pages and supplement keyboard and visual review.
 
 Push to a feature branch for a Vercel preview. Production follows main.
+
+## Historical charts
+
+The analytics page loads /api/history independently of /api/spot. Frankfurter daily USD rates are inverted to USD per troy ounce. Ratio points use matching dates only. Each range counts back 7, 30, 90 or 365 calendar days from the latest observation, inclusive of the baseline. Chart values are daily references, separate from intraday quotes. Use /analytics#silver, /analytics#gold and /analytics#ratio to link to a series.

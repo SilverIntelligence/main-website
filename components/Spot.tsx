@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { current, paired, type Snapshot } from '@/lib/spot';
 import Ratio from './Ratio';
+import PriceChart from './PriceChart';
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 export default function Spot({ calculator = false }) {
   const [snapshot, set] = useState<Snapshot>();
@@ -54,9 +55,9 @@ export default function Spot({ calculator = false }) {
         const fresh = missing[symbol] && current(q, now);
         return (
           <div key={symbol}>
-            <span>
-              {symbol === 'XAG' ? 'Silver' : 'Gold'} · {symbol}
-            </span>
+            <Link href={symbol === 'XAG' ? '/analytics#silver' : '/analytics#gold'}>
+              {symbol === 'XAG' ? 'Silver' : 'Gold'} · {symbol}↗
+            </Link>
             <strong>{q ? dollars.format(q.price) : '—'}</strong>
             {q ? (
               <time dateTime={q.updatedAt} className={fresh ? 'fresh' : ''}>
@@ -73,13 +74,14 @@ export default function Spot({ calculator = false }) {
       })}
       <div>
         Gold / silver<strong>{ratio}</strong>
-        {calculator ? 'Refreshes every 30s' : <Link href="/analytics">Open calculator →</Link>}
+        {calculator ? 'Refreshes every 30s' : <Link href="/analytics#ratio">Open charts →</Link>}
       </div>
     </section>
   );
   return calculator ? (
     <>
       {content}
+      <PriceChart />
       <h2>Gold-to-silver ratio</h2>
       <Ratio pair={pair} />
     </>
