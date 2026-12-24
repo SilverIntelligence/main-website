@@ -13,7 +13,7 @@ export interface OGImageParams {
  * In production, integrate with @vercel/og or similar
  */
 export function getOGImageUrl(_params: OGImageParams): string {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://developers.wallstreetsilver.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app';
 
   // For v1, use static default image
   // Future: implement dynamic OG image generation via /api/og route
@@ -32,7 +32,7 @@ export function generateMetadata(params: {
   publishedTime?: string;
   tags?: string[];
 }) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://developers.wallstreetsilver.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app';
   const fullUrl = params.path ? `${siteUrl}${params.path}` : siteUrl;
   const ogImage = params.image || getOGImageUrl({ title: params.title, type: params.type });
 
@@ -68,3 +68,4 @@ export function generateMetadata(params: {
     },
   };
 }
+

@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { getAllSlugs } from '@/lib/mdx';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://developers.wallstreetsilver.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app';
 
   // Get all content slugs
   const [docSlugs, blogSlugs, researchSlugs] = await Promise.all([
@@ -17,10 +17,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/docs',
     '/blog',
     '/research',
-    '/roadmap',
-    '/careers',
+    '/community',
+    '/videos',
+    '/learn',
+    '/analytics',
+    '/about',
+
     '/contact',
-    '/status',
+
     '/legal/privacy',
     '/legal/terms',
   ].map((path) => ({

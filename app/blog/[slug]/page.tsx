@@ -5,7 +5,7 @@ import { generateMetadata as genMeta } from '@/lib/og';
 import Prose from '@/components/Prose';
 import Callout from '@/components/Callout';
 
-export const dynamic = 'force-dynamic';
+
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -75,3 +75,4 @@ export default async function BlogPostPage({ params }: Props) {
     </div>
   );
 }
+

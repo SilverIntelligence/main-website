@@ -11,17 +11,15 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: BASE_URL,
+    launchOptions: { executablePath: process.env.TEST_BROWSER },
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run start',
+    command: 'node node_modules/next/dist/bin/next start',
     url: BASE_URL,
     timeout: 120_000,
     reuseExistingServer: !process.env.CI,
   },
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-  ],
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 });

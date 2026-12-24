@@ -48,7 +48,7 @@ export async function getAllMdxFiles(type: 'docs' | 'blog' | 'research'): Promis
         slug,
         title: data.title || slug,
         description: data.description,
-        date: data.date,
+        date: data.date ? new Date(data.date).toISOString() : undefined,
         author: data.author,
         tags: data.tags || [],
       },
@@ -85,7 +85,7 @@ export async function getMdxBySlug(
       slug,
       title: data.title || slug,
       description: data.description,
-      date: data.date,
+      date: data.date ? new Date(data.date).toISOString() : undefined,
       author: data.author,
       tags: data.tags || [],
     },
@@ -146,3 +146,4 @@ export function renderMDX(content: string, components?: MDXRemoteProps['componen
     components,
   });
 }
+

@@ -7,14 +7,14 @@ import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://developers.wallstreetsilver.com'
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app'
   ),
   title: {
-    default: 'Wall Street Silver Developer Hub',
+    default: 'Wall Street Silver Community',
     template: '%s | Wall Street Silver',
   },
   description:
-    'Open precious metals analytics and research platform. Developer documentation, APIs, and market research.',
+    'Join the silver community for market research, interviews and discussion.',
   keywords: ['silver', 'precious metals', 'analytics', 'API', 'market data', 'research'],
   authors: [{ name: 'Wall Street Silver' }],
   creator: 'Wall Street Silver',
@@ -33,11 +33,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://developers.wallstreetsilver.com',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app',
     siteName: 'Wall Street Silver',
-    title: 'Wall Street Silver Developer Hub',
+    title: 'Wall Street Silver Community',
     description:
-      'Open precious metals analytics and research platform. Developer documentation, APIs, and market research.',
+      'Join the silver community for market research, interviews and discussion.',
     images: [
       {
         url: '/og-default.png',
@@ -49,13 +49,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wall Street Silver Developer Hub',
+    title: 'Wall Street Silver Community',
     description:
-      'Open precious metals analytics and research platform. Developer documentation, APIs, and market research.',
+      'Join the silver community for market research, interviews and discussion.',
     images: ['/og-default.png'],
   },
   alternates: {
-    canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://developers.wallstreetsilver.com',
+    canonical: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app',
   },
 };
 
@@ -89,3 +89,4 @@ export default function RootLayout({
     </html>
   );
 }
+

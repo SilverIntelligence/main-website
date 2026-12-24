@@ -1,0 +1,20 @@
+---
+title: How WSS follows the silver market
+description: From public reports and Reddit discussions to a research question.
+date: 2025-12-05
+---
+A busy thread about a drop in silver inventory gives us two questions. What did the warehouse report say? And when did people start talking about it?
+
+## Keep separate clocks
+
+Our market data pipeline brings together CFTC positioning reports, COMEX inventory, LBMA pricing and public discussion on Reddit. We normalize timestamps before comparing series. A report can cover a period that ended before it became public. Mixing those dates can make it look as if readers reacted before the news broke.
+
+## Check the source
+
+Compare the original [CFTC reports](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) or [CME delivery and warehouse reports](https://www.cmegroup.com/clearing/operations-and-deliveries/nymex-delivery-notices.html) with the figures quoted in a post. Keep gaps visible when a source fails.
+
+## Bring it back to the community
+
+Share the date, unit and report link along with your reading. A change in sentiment tells us where to look. It cannot tell us what caused an inventory change.
+
+Adapted from [Dimitri Lafleur’s engineering note](https://dimilafl.dev/posts/2025-12-05-silver-market-data-pipeline.html).
