@@ -95,9 +95,7 @@ export default function ContactForm() {
       {message && (
         <div
           className={`rounded-lg p-4 text-sm ${
-            status === 'success'
-              ? 'bg-green-50 text-green-800'
-              : 'bg-red-50 text-red-800'
+            status === 'success' ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800'
           }`}
           role="alert"
         >

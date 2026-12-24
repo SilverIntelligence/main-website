@@ -16,8 +16,8 @@ export default function PrivacyPage() {
         <h2>Introduction</h2>
         <p>
           Wall Street Silver ("we," "our," or "us") is committed to protecting your privacy. This
-          Privacy Policy explains how we collect, use, disclose, and safeguard your information
-          when you visit our website and use our services.
+          Privacy Policy explains how we collect, use, disclose, and safeguard your information when
+          you visit our website and use our services.
         </p>
 
         <h2>Information We Collect</h2>

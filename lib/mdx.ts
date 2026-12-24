@@ -146,4 +146,3 @@ export function renderMDX(content: string, components?: MDXRemoteProps['componen
     components,
   });
 }
-

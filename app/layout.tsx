@@ -6,15 +6,12 @@ import { SITE } from '@/lib/site';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app'
-  ),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app'),
   title: {
     default: 'Wall Street Silver Community',
     template: '%s | Wall Street Silver',
   },
-  description:
-    'Join the silver community for market research, interviews and discussion.',
+  description: 'Join the silver community for market research, interviews and discussion.',
   keywords: ['silver', 'precious metals', 'analytics', 'API', 'market data', 'research'],
   authors: [{ name: 'Wall Street Silver' }],
   creator: 'Wall Street Silver',
@@ -36,8 +33,7 @@ export const metadata: Metadata = {
     url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wallstreetsilver.app',
     siteName: 'Wall Street Silver',
     title: 'Wall Street Silver Community',
-    description:
-      'Join the silver community for market research, interviews and discussion.',
+    description: 'Join the silver community for market research, interviews and discussion.',
     images: [
       {
         url: '/og-default.png',
@@ -50,8 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Wall Street Silver Community',
-    description:
-      'Join the silver community for market research, interviews and discussion.',
+    description: 'Join the silver community for market research, interviews and discussion.',
     images: ['/og-default.png'],
   },
   alternates: {
@@ -89,4 +84,3 @@ export default function RootLayout({
     </html>
   );
 }
-

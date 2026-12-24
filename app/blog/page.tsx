@@ -48,7 +48,10 @@ export default async function BlogPage() {
           ) : (
             <div className="rounded-lg border border-dashed border-gray-300 p-12 text-center">
               <p className="text-gray-500">Blog posts coming soon.</p>
-              <Link href="/" className="mt-4 inline-block text-sm text-gray-600 hover:text-gray-900">
+              <Link
+                href="/"
+                className="mt-4 inline-block text-sm text-gray-600 hover:text-gray-900"
+              >
                 ← Back to home
               </Link>
             </div>

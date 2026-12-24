@@ -14,7 +14,8 @@ export default function PressPage() {
       <div className="mx-auto max-w-3xl">
         <h1 className="text-4xl font-bold text-gray-900">Press & Media</h1>
         <p className="mt-4 text-lg text-gray-600">
-          Media resources, brand assets, and contact information for journalists and content creators.
+          Media resources, brand assets, and contact information for journalists and content
+          creators.
         </p>
 
         <div className="mt-12 space-y-12">
@@ -75,22 +76,26 @@ export default function PressPage() {
               <p className="rounded-lg bg-gray-50 p-4">
                 Wall Street Silver began in 2021 as a community-driven movement focused on silver
                 market awareness and has evolved into a comprehensive developer platform for
-                precious metals analytics. Our mission is to democratize access to institutional-grade
-                market data by building open-source infrastructure that makes sophisticated market
-                analysis accessible to independent researchers, developers, and retail investors.
-                <br /><br />
+                precious metals analytics. Our mission is to democratize access to
+                institutional-grade market data by building open-source infrastructure that makes
+                sophisticated market analysis accessible to independent researchers, developers, and
+                retail investors.
+                <br />
+                <br />
                 The platform provides REST and GraphQL APIs for real-time and historical price data,
-                market sentiment analysis, supply-demand metrics, and cross-market correlations.
-                All data includes source attribution, timestamps, and methodology notes,
-                reflecting our commitment to transparency and data quality.
-                <br /><br />
+                market sentiment analysis, supply-demand metrics, and cross-market correlations. All
+                data includes source attribution, timestamps, and methodology notes, reflecting our
+                commitment to transparency and data quality.
+                <br />
+                <br />
                 Built by a distributed team of developers, data scientists, and precious metals
                 analysts, Wall Street Silver combines technical excellence with domain expertise.
                 Our open-source approach encourages community contributions and collaborative
                 research, with all tools and documentation freely available on GitHub. We serve a
                 diverse user base including academic researchers, financial analysts, application
                 developers, and precious metals enthusiasts worldwide.
-                <br /><br />
+                <br />
+                <br />
                 Future development focuses on real-time sentiment analysis, machine learning
                 forecasting models, and advanced visualization tools for market data.
               </p>
@@ -106,21 +111,25 @@ export default function PressPage() {
                 <p className="mt-2 text-sm text-gray-600">
                   SVG, PNG, and high-resolution versions in light and dark variants
                 </p>
-                <p className="mt-2 text-sm text-gray-500">Coming soon - check back for download link</p>
+                <p className="mt-2 text-sm text-gray-500">
+                  Coming soon - check back for download link
+                </p>
               </div>
               <div className="rounded-lg border border-gray-200 p-6">
                 <h3 className="font-semibold text-gray-900">Brand Guidelines</h3>
                 <p className="mt-2 text-sm text-gray-600">
                   Typography, color palette, and usage guidelines
                 </p>
-                <p className="mt-2 text-sm text-gray-500">Coming soon - check back for download link</p>
+                <p className="mt-2 text-sm text-gray-500">
+                  Coming soon - check back for download link
+                </p>
               </div>
               <div className="rounded-lg border border-gray-200 p-6">
                 <h3 className="font-semibold text-gray-900">Screenshots</h3>
-                <p className="mt-2 text-sm text-gray-600">
-                  Platform screenshots for media use
+                <p className="mt-2 text-sm text-gray-600">Platform screenshots for media use</p>
+                <p className="mt-2 text-sm text-gray-500">
+                  Coming soon - check back for download link
                 </p>
-                <p className="mt-2 text-sm text-gray-500">Coming soon - check back for download link</p>
               </div>
             </div>
           </section>
@@ -135,12 +144,15 @@ export default function PressPage() {
                 </h3>
                 <p className="mt-1 text-sm text-gray-500">November 17, 2025</p>
                 <p className="mt-3 text-gray-700">
-                  Wall Street Silver today announced the launch of its developer platform,
-                  providing open-source APIs and tools for precious metals market analysis.
-                  The platform makes institutional-grade market data accessible to independent
-                  researchers and developers worldwide.
+                  Wall Street Silver today announced the launch of its developer platform, providing
+                  open-source APIs and tools for precious metals market analysis. The platform makes
+                  institutional-grade market data accessible to independent researchers and
+                  developers worldwide.
                 </p>
-                <Link href="/blog/2025-11-17-hello-world" className="mt-3 inline-block text-sm font-medium text-gray-900 hover:underline">
+                <Link
+                  href="/blog/2025-11-17-hello-world"
+                  className="mt-3 inline-block text-sm font-medium text-gray-900 hover:underline"
+                >
                   Read full announcement →
                 </Link>
               </article>
@@ -151,13 +163,14 @@ export default function PressPage() {
           <section>
             <h2 className="text-2xl font-bold text-gray-900">Media Contact</h2>
             <div className="mt-6 rounded-lg bg-gray-50 p-6">
-              <p className="text-gray-700">
-                For press inquiries, interviews, or media requests:
-              </p>
+              <p className="text-gray-700">For press inquiries, interviews, or media requests:</p>
               <div className="mt-4 space-y-2">
                 <p className="text-sm">
                   <strong>Email:</strong>{' '}
-                  <a href="mailto:press@wallstreetsilver.com" className="text-gray-900 hover:underline">
+                  <a
+                    href="mailto:press@wallstreetsilver.com"
+                    className="text-gray-900 hover:underline"
+                  >
                     press@wallstreetsilver.com
                   </a>
                 </p>
@@ -172,11 +185,21 @@ export default function PressPage() {
                 </p>
                 <p className="mt-4 text-sm">
                   <strong>Company Pages:</strong>{' '}
-                  <a href={SITE.linkedinCompany} target="_blank" rel="noopener noreferrer" className="text-gray-900 hover:underline">
+                  <a
+                    href={SITE.linkedinCompany}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-900 hover:underline"
+                  >
                     LinkedIn
                   </a>
                   {' · '}
-                  <a href={SITE.orgGithub} target="_blank" rel="noopener noreferrer" className="text-gray-900 hover:underline">
+                  <a
+                    href={SITE.orgGithub}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-900 hover:underline"
+                  >
                     GitHub
                   </a>
                 </p>
@@ -199,12 +222,12 @@ export default function PressPage() {
                   provider, not a financial advisory service
                 </li>
                 <li>
-                  <strong>Data Attribution:</strong> When citing our data or research, please
-                  link to the original source
+                  <strong>Data Attribution:</strong> When citing our data or research, please link
+                  to the original source
                 </li>
                 <li>
-                  <strong>Independence:</strong> We maintain independence and do not accept
-                  payment for coverage or data manipulation
+                  <strong>Independence:</strong> We maintain independence and do not accept payment
+                  for coverage or data manipulation
                 </li>
               </ul>
             </div>
@@ -213,9 +236,7 @@ export default function PressPage() {
           {/* Spokesperson Availability */}
           <section>
             <h2 className="text-2xl font-bold text-gray-900">Expert Commentary</h2>
-            <p className="mt-4 text-gray-700">
-              Our team is available for expert commentary on:
-            </p>
+            <p className="mt-4 text-gray-700">Our team is available for expert commentary on:</p>
             <ul className="mt-4 list-disc space-y-2 pl-6 text-gray-700">
               <li>Precious metals market trends and analysis</li>
               <li>Silver supply and demand dynamics</li>

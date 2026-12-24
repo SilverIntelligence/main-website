@@ -21,7 +21,9 @@ export default function StatusPage() {
               <span className="absolute h-3 w-3 animate-ping rounded-full bg-green-400 opacity-75"></span>
               <span className="relative h-2 w-2 rounded-full bg-green-500"></span>
             </div>
-            <span className="ml-3 text-lg font-semibold text-green-900">All Systems Operational</span>
+            <span className="ml-3 text-lg font-semibold text-green-900">
+              All Systems Operational
+            </span>
           </div>
         </div>
 

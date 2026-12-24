@@ -5,12 +5,11 @@ date: 2025-11-17
 author: Wall Street Silver Team
 ---
 
-
-
 This document outlines our planned API design. The API is currently in development and this design is subject to change based on community feedback.
 
 <Callout type="info">
-**Status:** This is a draft specification. APIs are not yet available. Expected alpha release: Q1 2025.
+  **Status:** This is a draft specification. APIs are not yet available. Expected alpha release: Q1
+  2025.
 </Callout>
 
 ## Design Principles
@@ -59,6 +58,7 @@ GET /v1/metals/{metal}/spot
 ```
 
 **Parameters:**
+
 - `metal` (required): `gold`, `silver`, `platinum`, `palladium`
 - `currency` (optional): `USD`, `EUR`, `GBP`, etc. (default: `USD`)
 
@@ -88,6 +88,7 @@ GET /v1/metals/{metal}/history
 ```
 
 **Parameters:**
+
 - `metal` (required)
 - `from` (required): ISO 8601 date
 - `to` (required): ISO 8601 date
@@ -102,8 +103,8 @@ GET /v1/metals/{metal}/history
   "data": [
     {
       "timestamp": "2025-11-17T00:00:00Z",
-      "open": 24.50,
-      "high": 25.10,
+      "open": 24.5,
+      "high": 25.1,
       "low": 24.35,
       "close": 24.85,
       "volume": 123456
@@ -133,9 +134,9 @@ GET /v1/metals/{metal}/stats
   "period": "1y",
   "statistics": {
     "current_price": 24.85,
-    "avg_price": 23.50,
-    "high": 26.20,
-    "low": 21.80,
+    "avg_price": 23.5,
+    "high": 26.2,
+    "low": 21.8,
     "volatility": 15.3,
     "total_volume": 45000000
   }
@@ -235,5 +236,4 @@ This API design is a work in progress. We welcome your feedback:
 
 ---
 
-*API documentation will be continuously updated as we build. Star our GitHub repo for updates.*
-
+_API documentation will be continuously updated as we build. Star our GitHub repo for updates._
