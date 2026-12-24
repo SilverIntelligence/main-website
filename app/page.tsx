@@ -1,3 +1,6 @@
+import Stories from '@/components/Stories';
+import Market from '@/components/Market';
+export const revalidate = 3600;
 import { Join } from '@/components/Join';
 import { Topics, Videos } from '@/components/Library';
 export default function Home() {
@@ -25,6 +28,13 @@ export default function Home() {
         <small>r/Wallstreetsilver</small>
         <h2>Inside the community</h2>
         <Topics />
+        <div className="actions">
+          <Link href="/community">New here? Start with the community guide →</Link>
+        </div>
+        <h2>Silver futures positioning</h2>
+        <Market />
+        <h2>Research</h2>
+        <Stories />
         <h2>Silver market interviews</h2>
         <Videos />
         <h2>Behind the numbers</h2>

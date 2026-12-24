@@ -1,11 +1,11 @@
+import Stories from '@/components/Stories';
+import { Join } from '@/components/Join';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { getAllSlugs, getMdxBySlug, mdxOptions } from '@/lib/mdx';
 import { generateMetadata as genMeta } from '@/lib/og';
-import Prose from '@/components/Prose';
+
 import Callout from '@/components/Callout';
-
-
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -47,47 +47,26 @@ export default async function ResearchPage({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <article className="mx-auto max-w-3xl">
-        <header className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900">{research.metadata.title}</h1>
-          <div className="mt-4 flex items-center gap-4 text-gray-600">
-            {research.metadata.date && (
-              <time dateTime={research.metadata.date}>
-                {new Date(research.metadata.date).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </time>
-            )}
-          </div>
-          {research.metadata.description && (
-            <p className="mt-4 text-lg text-gray-600">{research.metadata.description}</p>
-          )}
-          {research.metadata.tags && research.metadata.tags.length > 0 && (
-            <div className="mt-4 flex gap-2">
-              {research.metadata.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </header>
-
-        <Prose>
+    <div className="wrap reading">
+      <article>
+        <small>
+          {research.metadata.date?.slice(0, 10)} ·{' '}
+          {Math.ceil(research.content.split(/\s+/).length / 220)} min read
+        </small>
+        <h1>{research.metadata.title}</h1>
+        <div className="prose prose-invert">
           <MDXRemote
             source={research.content}
             options={mdxOptions as any}
             components={components}
           />
-        </Prose>
+        </div>
+        <h2>What did you find?</h2>
+        <p>Bring your sources and questions to r/Wallstreetsilver.</p>
+        <Join />
+        <h2>More research</h2>
+        <Stories exclude={slug} />
       </article>
     </div>
   );
 }
-

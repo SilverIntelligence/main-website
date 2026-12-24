@@ -270,3 +270,108 @@ main > .mx-auto {
     min-height: 64px;
   }
 }
+.films,
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.poster {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  position: relative;
+  background: #152331;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster span {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: #080e15ed;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+.poster:hover span {
+  color: var(--gold);
+}
+.market {
+  padding: 26px;
+  background: #101923;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.figures {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0;
+  color: var(--muted);
+}
+.figures strong {
+  display: block;
+  color: white;
+  font:
+    500 28px 'IBM Plex Mono',
+    monospace;
+}
+.market a,
+.reading .prose a {
+  display: inline-block;
+  color: #78d6e8;
+  margin-right: 14px;
+}
+.market p,
+.market details {
+  margin: 12px 0;
+  font-size: 16px;
+}
+.market summary {
+  cursor: pointer;
+}
+.market table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+.reading article {
+  max-width: 780px;
+  margin: auto;
+}
+.reading .prose {
+  overflow-wrap: anywhere;
+}
+.reading .prose h2 {
+  font-size: 30px;
+  margin-top: 40px;
+}
+.reading .prose p {
+  color: #d4dee8;
+}
+.reading .prose table {
+  display: block;
+  overflow: auto;
+}
+.reading .prose a {
+  display: inline;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .films,
+  .figures {
+    grid-template-columns: 1fr;
+  }
+  .market {
+    padding: 16px;
+  }
+  .figures {
+    gap: 12px;
+  }
+  .figures strong {
+    font-size: 22px;
+  }
+}

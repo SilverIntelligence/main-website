@@ -33,3 +33,22 @@ test('ratio', async ({ page }) => {
   await page.getByLabel('Silver price').fill('30');
   await expect(page.locator('output')).toHaveText('80.00 : 1');
 });
+
+test('research invites participation and videos load on demand', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', {name:/What changed in silver futures/}).click();
+  await expect(page.locator('article .join')).toHaveAttribute('href', /reddit.com\/r\/Wallstreetsilver/);
+  await page.goto('/videos');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.getByRole('button', {name:/Play Chris/}).click();
+  await expect(page.locator('iframe')).toHaveAttribute('src', /youtube-nocookie.com\/embed\/3Oj0_FsloOM/);
+});
+
+test('market source, dated history or explicit outage',async({page})=>{
+  await page.goto('/analytics');
+  await expect(page.locator('.market a')).toHaveAttribute('href',/publicreporting.cftc.gov/);
+  if(await page.locator('.market details').count()){
+    await page.locator('.market summary').click();
+    await expect(page.locator('tbody tr').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
+  } else await expect(page.locator('.market')).toContainText('Position data unavailable');
+});

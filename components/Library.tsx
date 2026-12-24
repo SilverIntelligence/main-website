@@ -1,3 +1,4 @@
+import { Player } from './Player';
 export function Topics() {
   return (
     <div className="grid3">
@@ -27,20 +28,22 @@ export function Topics() {
 }
 export function Videos() {
   return (
-    <>
+    <div className="films">
       {[
         ['3Oj0_FsloOM', 'Chris Marcus on silver markets', 'Arcadia Economics'],
         ['VKmKXt7U_x0', 'David Stein on running a silver producer', 'Kuya Silver'],
       ].map(([id, title, company]) => (
-        <a className="row" key={id} href={'https://www.youtube.com/watch?v=' + id}>
-          <span>▶</span>
-          <div>
-            <small>{company}</small>
-            <h3>{title}</h3>
-          </div>
-          ↗
-        </a>
+        <article key={id}>
+          <Player id={id} title={title} />
+          <a className="row" href={'https://www.youtube.com/watch?v=' + id}>
+            <div>
+              <small>{company}</small>
+              <h3>{title}</h3>
+            </div>
+            ↗
+          </a>
+        </article>
       ))}
-    </>
+    </div>
   );
 }
