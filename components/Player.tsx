@@ -12,7 +12,11 @@ export function Player({ id, title }: { id: string; title: string }) {
       allowFullScreen
     />
   ) : (
-    <button className="poster" aria-label={'Play ' + title} onClick={() => set(true)}>
+    <button
+      className="poster"
+      aria-label={'Play interview with ' + title}
+      onClick={() => set(true)}
+    >
       <Image
         unoptimized
         width={480}

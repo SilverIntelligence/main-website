@@ -119,7 +119,7 @@ small {
   letter-spacing: -0.065em;
   margin: 22px 0;
 }
-em {
+.hero em {
   font-style: normal;
   color: #bbcddd;
 }
@@ -373,5 +373,33 @@ main > .mx-auto {
   }
   .figures strong {
     font-size: 22px;
+  }
+}
+
+.menu {
+  order: 3;
+  min-width: 44px;
+  min-height: 44px;
+}
+.reading .prose {
+  color: #d4dee8;
+}
+.reading .prose [role='note'] {
+  background: #192738;
+  color: #edf3f8;
+}
+.prose pre code {
+  background: transparent;
+}
+.prose pre span[style*='6A737D' i] {
+  color: #becbd7 !important;
+}
+:focus-visible {
+  outline: 3px solid #338ce7;
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .menu {
+    margin-left: auto;
   }
 }

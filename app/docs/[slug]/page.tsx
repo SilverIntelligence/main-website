@@ -5,8 +5,6 @@ import { generateMetadata as genMeta } from '@/lib/og';
 import Prose from '@/components/Prose';
 import Callout from '@/components/Callout';
 
-
-
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -41,6 +39,7 @@ export default async function DocPage({ params }: Props) {
 
   const components = {
     Callout,
+    pre: (props: React.ComponentProps<'pre'>) => <pre {...props} tabIndex={0} />,
   };
 
   return (
@@ -53,6 +52,13 @@ export default async function DocPage({ params }: Props) {
           )}
         </header>
 
+        <p className="mb-6">
+          2025 archive · Historical plans only. See our{' '}
+          <a className="underline" href="/learn">
+            field guide
+          </a>{' '}
+          for current resources.
+        </p>
         <Prose>
           <MDXRemote source={doc.content} options={mdxOptions as any} components={components} />
         </Prose>
@@ -60,4 +66,3 @@ export default async function DocPage({ params }: Props) {
     </div>
   );
 }
-
