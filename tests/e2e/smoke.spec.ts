@@ -52,12 +52,21 @@ test('research invites participation and videos load on demand', async ({ page }
 });
 
 test('market source, dated history or explicit outage', async ({ page }) => {
+  await page.route('**/api/history', (route) =>
+    route.fulfill({
+      json: [
+        { date: '2026-01-01', silver: 30, gold: 2400, ratio: 80 },
+        { date: '2026-01-02', silver: 32, gold: 2400, ratio: 75 },
+      ],
+    })
+  );
   await page.goto('/analytics');
-  await expect(page.locator('.market a')).toHaveAttribute('href', /publicreporting.cftc.gov/);
-  if (await page.locator('.market details').count()) {
-    await page.locator('.market summary').click();
-    await expect(page.locator('tbody tr').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
-  } else await expect(page.locator('.market')).toContainText('Position data unavailable');
+  await expect(page.locator('.compare a')).toHaveAttribute('href', /frankfurter.dev/);
+  await expect(page.locator('#positions a')).toHaveAttribute('href', /publicreporting.cftc.gov/);
+  if (await page.locator('#positions details').count()) {
+    await page.locator('#positions summary').click();
+    await expect(page.locator('#positions tbody tr').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
+  } else await expect(page.locator('#positions')).toContainText('Position data unavailable');
 });
 
 test('briefing and field guide lead to the relevant charts and discussion', async ({ page }) => {
