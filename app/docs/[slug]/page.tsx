@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { getAllSlugs, getMdxBySlug, mdxOptions } from '@/lib/mdx';
@@ -54,9 +55,9 @@ export default async function DocPage({ params }: Props) {
 
         <p className="mb-6">
           2025 archive · Historical plans only. See our{' '}
-          <a className="underline" href="/learn">
+          <Link className="underline" href="/learn">
             field guide
-          </a>{' '}
+          </Link>{' '}
           for current resources.
         </p>
         <Prose>

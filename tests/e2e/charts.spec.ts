@@ -128,3 +128,21 @@ test('chart previews are public images and invalid ranges return 404', async ({
   expect(bytes.readUInt32BE(20)).toBe(630);
   expect((await request.get('/analytics/gold/8d')).status()).toBe(404);
 });
+
+test('two-year mobile axis distinguishes years and compares matching dates', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.route('**/api/history', (route) =>
+    route.fulfill({
+      json: [
+        { date: '2024-12-25', silver: 30, gold: 2400, ratio: 80 },
+        { date: '2026-12-25', silver: 30, gold: 2700, ratio: 90 },
+      ],
+    })
+  );
+  await page.goto('/analytics/ratio/2y');
+  await expect(page.locator('.axis span:visible')).toHaveText(['Dec ’24', 'Dec ’25', 'Dec ’26']);
+  await expect(page.locator('.chart-tools a')).toBeInViewport({ ratio: 1 });
+  await page.locator('.compare summary').click();
+  await expect(page.locator('.compare strong')).toHaveText(['0.00%', '+12.50%', '+12.50%']);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

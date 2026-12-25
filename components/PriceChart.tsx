@@ -11,6 +11,11 @@ const date = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   year: 'numeric',
 });
+const monthYear = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  month: 'short',
+  year: '2-digit',
+});
 const number = new Intl.NumberFormat('en-US', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
@@ -236,7 +241,11 @@ function Plot({ points, asset }: { points: Point[]; asset: Asset }) {
       </div>
       <div className="axis">
         {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-          <span key={t}>{date.format(start + t * (end - start)).split(',')[0]}</span>
+          <span key={t}>
+            {end - start >= 300 * day
+              ? monthYear.format(start + t * (end - start)).replace(' ', ' ’')
+              : date.format(start + t * (end - start)).split(',')[0]}
+          </span>
         ))}
       </div>
       <div className="extremes">
