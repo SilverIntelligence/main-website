@@ -623,9 +623,11 @@ main > .mx-auto {
 @media (max-width: 620px) {
   .chart-tools a {
     margin: 0;
+    flex-basis: 100%;
+    text-align: center;
   }
   .chart-tools button {
     min-height: 44px;
-    white-space: normal;
+    flex: 1 0 auto;
   }
 }

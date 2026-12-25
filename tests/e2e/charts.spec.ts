@@ -23,6 +23,9 @@ test('community chart links preserve the range and export the displayed observat
   await page.goto(link);
   await expect(page.getByRole('slider')).toHaveAttribute('aria-valuemax', '90');
   await expect(page.locator('.chart-tools a')).toHaveAttribute('href', /gold%20silver%20ratio/);
+  const copy = await page.getByRole('button', { name: 'Copy chart link' }).boundingBox();
+  const discuss = await page.locator('.chart-tools a').boundingBox();
+  expect(discuss!.y).toBeGreaterThanOrEqual(copy!.y + copy!.height);
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: /Download CSV/ }).click();
   const file = await pending;
