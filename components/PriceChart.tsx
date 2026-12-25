@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import { day, series, type Asset, type Observation, type Point } from '@/lib/history';
 import Comparison from './Comparison';
 import ChartTools from './ChartTools';
@@ -21,38 +22,38 @@ const number = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 2,
 });
 
-export default function PriceChart({ initial, period = 30 }: { initial?: Asset; period?: number }) {
-  const [asset, choose] = useState<Asset>(initial ?? 'silver');
-  const [days, range] = useState(period);
+export default function PriceChart({ selection }: { selection?: { asset: Asset; days: number } }) {
+  const router = useRouter();
+  const [local, setLocal] = useState<{ asset: Asset; days: number }>({ asset: 'silver', days: 30 });
+  const { asset, days } = selection ?? local;
+  const shared = Boolean(selection);
   const [rows, update] = useState<Observation[]>([]);
   const [failed, fail] = useState(false);
   const [attempt, retry] = useState(0);
   function changeView(key: Asset, period: number) {
-    if (initial) {
-      window.location.assign(chartPath(key, period));
+    if (shared) {
+      router.push(chartPath(key, period), { scroll: false });
       return;
     }
-    choose(key);
-    range(period);
+    setLocal({ asset: key, days: period });
     window.history.replaceState(null, '', '#' + key + '-' + period);
   }
   useEffect(() => {
-    if (initial) {
+    if (shared) {
       document.getElementById('charts')?.scrollIntoView();
       return;
     }
     function selectHash() {
       const [id, period] = location.hash.slice(1).split('-');
       if (id === 'silver' || id === 'gold' || id === 'ratio') {
-        choose(id);
-        range(ranges.find(([n]) => String(n) === period)?.[0] ?? 30);
+        setLocal({ asset: id, days: ranges.find(([n]) => String(n) === period)?.[0] ?? 30 });
         document.getElementById('charts')?.scrollIntoView();
       }
     }
     selectHash();
     window.addEventListener('hashchange', selectHash);
     return () => window.removeEventListener('hashchange', selectHash);
-  }, [initial]);
+  }, [shared]);
   useEffect(() => {
     let active = true;
     async function load() {

@@ -146,3 +146,36 @@ test('two-year mobile axis distinguishes years and compares matching dates', asy
   await expect(page.locator('.compare strong')).toHaveText(['0.00%', '+12.50%', '+12.50%']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('shared chart keeps keyboard focus and data through navigation', async ({ page }) => {
+  let loads = 0;
+  await page.route('**/api/history', (route) => {
+    loads++;
+    return route.fulfill({
+      json: [
+        { date: '2026-12-24', silver: 30, gold: 2400, ratio: 80 },
+        { date: '2026-12-25', silver: 30, gold: 2700, ratio: 90 },
+      ],
+    });
+  });
+  await page.goto('/analytics/ratio/30d');
+  await expect(page.getByRole('slider')).toBeVisible();
+  const gold = page.getByRole('button', { name: 'Gold', exact: true });
+  await gold.press('Enter');
+  await expect(page).toHaveURL(/gold\/30d$/);
+  await expect(gold).toBeFocused();
+  await expect(page.locator('h1')).toContainText('Gold price');
+  const week = page.getByRole('button', { name: '1W' });
+  await week.press('Space');
+  await expect(page).toHaveURL(/gold\/7d$/);
+  await expect(week).toBeFocused();
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', /gold\/7d$/);
+  await expect(page.locator('.chart-tools strong')).toContainText('7 days');
+  await page.goBack();
+  await expect(page.getByRole('button', { name: '1M' })).toHaveAttribute('aria-pressed', 'true');
+  await page.goBack();
+  await expect(page.getByRole('slider')).toHaveAccessibleName('Gold / silver daily history');
+  await page.goForward();
+  await expect(page.getByRole('slider')).toHaveAccessibleName('Gold daily history');
+  expect(loads).toBe(1);
+});

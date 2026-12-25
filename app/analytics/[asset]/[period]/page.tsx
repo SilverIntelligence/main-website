@@ -2,7 +2,6 @@ import { charts } from '@/lib/charts';
 import { generateMetadata as meta } from '@/lib/og';
 import { notFound } from 'next/navigation';
 import { Join } from '@/components/Join';
-import PriceChart from '@/components/PriceChart';
 import Link from 'next/link';
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,12 +29,9 @@ export async function generateMetadata(props: Props) {
   });
 }
 export default async function Page(props: Props) {
-  const { title, asset, days } = await selection(props);
+  await selection(props);
   return (
-    <div className="wrap reading">
-      <small>Wall Street Silver · Daily reference</small>
-      <h1>{title}</h1>
-      <PriceChart initial={asset} period={days} />
+    <div className="wrap reading" style={{ paddingTop: 0 }}>
       <p>
         This window moves with the latest observation. Download the CSV to keep the dates and values
         you see today.
