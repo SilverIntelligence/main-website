@@ -17,7 +17,11 @@ export default function Page() {
         product’s price and the value of the silver it contains. Compare quotes using the same
         weight, currency and time.
       </p>
-      <Link href="/analytics">Compare gold and silver →</Link>
+      <div className="actions">
+        <Link href="/learn/gold-silver-ratio">Gold-to-silver ratio →</Link>
+        <Link href="/learn/silver-futures">Futures positioning →</Link>
+        <Link href="/briefing">Weekly briefing →</Link>
+      </div>
       <h2>Reading a market claim</h2>
       <p>
         Look for the original report. Check its date, whether the figures are in ounces or tonnes,

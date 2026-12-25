@@ -1,3 +1,4 @@
+import { reading } from '@/lib/reading';
 import Link from 'next/link';
 import { getAllMdxFiles } from '@/lib/mdx';
 export default async function Stories({ exclude }: { exclude?: string }) {
@@ -10,7 +11,8 @@ export default async function Stories({ exclude }: { exclude?: string }) {
           <Link key={slug} className="row" href={'/research/' + slug}>
             <div>
               <small>
-                {m.date?.slice(0, 10)} · {Math.ceil(content.split(/\s+/).length / 220)} min read
+                {reading(slug).topic} · {m.date?.slice(0, 10)} ·{' '}
+                {Math.ceil(content.split(/\s+/).length / 220)} min read
               </small>
               <h3>{m.title}</h3>
               {m.description}

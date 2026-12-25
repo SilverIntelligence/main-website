@@ -694,3 +694,8 @@ main > .mx-auto {
     display: none;
   }
 }
+
+.films article:only-child {
+  grid-column: 1/-1;
+  width: min(100%, 780px);
+}

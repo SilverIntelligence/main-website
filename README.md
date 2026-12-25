@@ -27,3 +27,7 @@ The analytics page loads /api/history independently of /api/spot. Frankfurter da
 ## Community measurement
 
 Use equal full weeks on either side of deployment, excluding release day and QA traffic. In Vercel Web Analytics compare Community click events per 100 visitors by device, then filter to research paths and use research visitors for that subset. Keep header and body placements separate. Compare Chart discussion and Chart link copied counts per 100 Chart tools viewed events by asset and days. A view counts once when the tools enter the viewport for a selection. Repeat selections can count again. Use unique visitors per event for a visitor-based rate when available. Copies count successful clipboard writes only. Neither a copy nor an outbound click establishes a post or membership. Missing historical events are unknown, never zero.
+
+## Weekly briefing
+
+Review the linked discussion, question and editorial date in app/briefing/page.tsx each week. The price and report sections refresh independently. Check both date ranges and sources before featuring a question. Keep publication manual. Add topic links for new research in lib/reading.ts.

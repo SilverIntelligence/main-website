@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Stories from '@/components/Stories';
 
 import { Join } from '@/components/Join';
@@ -12,6 +13,7 @@ export default function Page() {
     <div className="wrap reading">
       <small>Wall Street Silver</small>
       <h1>Silver research</h1>
+      <Link href="/briefing">Read the weekly silver briefing →</Link>
       <Stories />
       <div className="actions">
         <Join />

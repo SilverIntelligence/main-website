@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { reading } from '@/lib/reading';
 import Stories from '@/components/Stories';
 import { Join } from '@/components/Join';
 import { notFound } from 'next/navigation';
@@ -42,6 +44,7 @@ export default async function ResearchPage({ params }: Props) {
     notFound();
   }
 
+  const related = reading(slug);
   const components = {
     Callout,
   };
@@ -61,7 +64,15 @@ export default async function ResearchPage({ params }: Props) {
             components={components}
           />
         </div>
-        <h2>What did you find?</h2>
+        <div className="actions">
+          <Link href={related.chart}>
+            {related.topic === 'Futures' ? 'View weekly positions' : 'Explore the chart'} →
+          </Link>
+          <Link href={'/videos#' + related.interview}>
+            Watch the {related.interview} interview →
+          </Link>
+        </div>
+        <h2>{related.question}</h2>
         <p>Bring your sources and questions to r/Wallstreetsilver.</p>
         <Join />
         <h2>More research</h2>

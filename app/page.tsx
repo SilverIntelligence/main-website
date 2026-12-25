@@ -45,10 +45,21 @@ export default function Home() {
             <p>Talk coins, mines and market data on r/Wallstreetsilver.</p>
           </Link>
         </div>
+        <Link className="row" href="/briefing">
+          <div>
+            <small>Weekly briefing</small>
+            <h3>Silver’s week in context</h3>Compare both metals and check the latest futures
+            reports.
+          </div>
+          →
+        </Link>
         <h2>Latest research</h2>
         <Stories />
-        <h2>Silver market interviews</h2>
-        <Videos />
+        <h2>Featured interview</h2>
+        <Videos featured />
+        <div className="actions">
+          <Link href="/videos">All interviews →</Link>
+        </div>
         <h2>Silver futures positioning</h2>
         <Market />
         <h2>Behind the numbers</h2>

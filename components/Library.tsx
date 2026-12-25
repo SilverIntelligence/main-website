@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Player } from './Player';
 export function Topics() {
   return (
@@ -26,24 +27,38 @@ export function Topics() {
     </div>
   );
 }
-export function Videos() {
+export function Videos({ featured = false } = {}) {
   return (
     <div className="films">
       {[
         ['3Oj0_FsloOM', 'Chris Marcus on silver markets', 'Arcadia Economics'],
         ['VKmKXt7U_x0', 'David Stein on running a silver producer', 'Kuya Silver'],
-      ].map(([id, title, company]) => (
-        <article key={id}>
-          <Player id={id} title={title} />
-          <a className="row" href={'https://www.youtube.com/watch?v=' + id}>
-            <div>
-              <small>{company}</small>
-              <h3>{title}</h3>
-            </div>
-            ↗
-          </a>
-        </article>
-      ))}
+      ]
+        .slice(0, featured ? 1 : 2)
+        .map(([id, title, company], index) => (
+          <article key={id} id={index === 0 ? 'markets' : 'mining'}>
+            <Player id={id} title={title} />
+            <a className="row" href={'https://www.youtube.com/watch?v=' + id}>
+              <div>
+                <small>
+                  {index === 0 ? 'Markets' : 'Mining'} · {company}
+                </small>
+                <h3>{title}</h3>
+              </div>
+              ↗
+            </a>
+            <Link
+              className="row"
+              href={
+                index === 0
+                  ? '/research/market-data'
+                  : '/research/2025-11-17-silver-market-overview'
+              }
+            >
+              {index === 0 ? 'Check a market claim' : 'Read the supply overview'} →
+            </Link>
+          </article>
+        ))}
     </div>
   );
 }

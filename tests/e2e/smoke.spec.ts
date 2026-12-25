@@ -59,3 +59,18 @@ test('market source, dated history or explicit outage', async ({ page }) => {
     await expect(page.locator('tbody tr').first()).toContainText(/\d{4}-\d{2}-\d{2}/);
   } else await expect(page.locator('.market')).toContainText('Position data unavailable');
 });
+
+test('briefing and field guide lead to the relevant charts and discussion', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('a[href="/briefing"]').click();
+  await expect(page.locator('main .join')).toHaveAttribute('href', /reddit.com/);
+  await expect(page.locator('a[href*="comments/"]')).toHaveCount(1);
+  await page.locator('a[href="/analytics/ratio/7d"]').click();
+  await expect(page.locator('h1')).toContainText('7 days');
+  await page.goto('/learn/silver-futures');
+  await page.locator('a[href="/analytics#positions"]').click();
+  await expect(page.locator('#positions')).toBeInViewport();
+  await page.goto('/research/market-data');
+  await page.locator('a[href="/videos#markets"]').click();
+  await expect(page.locator('#markets')).toBeInViewport();
+});
