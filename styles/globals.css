@@ -599,7 +599,8 @@ main > .mx-auto {
   margin-top: 18px;
   padding-top: 16px;
 }
-.chart-tools > div:first-child {
+.chart-tools > div:first-child,
+.exports {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -611,8 +612,20 @@ main > .mx-auto {
 }
 .chart-tools a {
   margin-left: auto;
-  color: var(--metal);
-  padding: 10px 0;
+  background: var(--metal);
+  color: #081018;
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.exports {
+  margin-top: 12px;
+}
+.chart-tools strong {
+  color: white;
+  font-size: 16px;
+  line-height: 1.35;
+  flex: 1 1 240px;
 }
 .chart-tools a:hover {
   text-decoration: underline;
@@ -629,5 +642,28 @@ main > .mx-auto {
   .chart-tools button {
     min-height: 44px;
     flex: 1 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .summary {
+    margin: 14px 0;
+  }
+  .plot {
+    margin-top: 22px;
+    height: clamp(144px, 24svh, 220px);
+  }
+  .axis {
+    margin-bottom: 10px;
+  }
+  .extremes {
+    padding-top: 8px;
+  }
+  .chart-tools {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .chart-tools strong {
+    font-size: 14px;
   }
 }

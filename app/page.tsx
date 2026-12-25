@@ -3,7 +3,7 @@ import Stories from '@/components/Stories';
 import Market from '@/components/Market';
 export const revalidate = 3600;
 import { Join } from '@/components/Join';
-import { Topics, Videos } from '@/components/Library';
+import { Videos } from '@/components/Library';
 export default function Home() {
   return (
     <>
@@ -27,23 +27,36 @@ export default function Home() {
       </section>
       <Spot />
       <div className="wrap blockspace">
-        <small>r/Wallstreetsilver</small>
-        <h2>Inside the community</h2>
-        <Topics />
-        <div className="actions">
-          <Link href="/community">New here? Start with the community guide →</Link>
+        <h2>Start here</h2>
+        <div className="grid3">
+          <Link href="/learn">
+            <small>01 · Learn</small>
+            <h3>Buying your first ounce?</h3>
+            <p>Compare a dealer’s premium with the silver spot price.</p>
+          </Link>
+          <Link href="/research">
+            <small>02 · Research</small>
+            <h3>Check a market claim</h3>
+            <p>Trace a headline back to the original report.</p>
+          </Link>
+          <Link href="/community">
+            <small>03 · Community</small>
+            <h3>Find a discussion</h3>
+            <p>Talk coins, mines and market data on r/Wallstreetsilver.</p>
+          </Link>
         </div>
-        <h2>Silver futures positioning</h2>
-        <Market />
-        <h2>Research</h2>
+        <h2>Latest research</h2>
         <Stories />
         <h2>Silver market interviews</h2>
         <Videos />
+        <h2>Silver futures positioning</h2>
+        <Market />
         <h2>Behind the numbers</h2>
         <p>Trace the data behind a discussion or compare the prices of two metals.</p>
         <div className="actions">
           <Link href="/analytics">Calculate the gold-to-silver ratio →</Link>
           <Link href="/learn">Read the field guide →</Link>
+          <Link href="/community">Bring a question to the community →</Link>
         </div>
       </div>
     </>

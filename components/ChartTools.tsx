@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useState } from 'react';
 import { track } from '@vercel/analytics';
 import type { Asset, Point } from '@/lib/history';
@@ -16,10 +17,22 @@ export default function ChartTools({
 }) {
   const [message, setMessage] = useState('');
   const [fallback, setFallback] = useState('');
+  const tools = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        track('Chart tools viewed', { asset, days });
+      }
+    });
+    if (tools.current) observer.observe(tools.current);
+    return () => observer.disconnect();
+  }, [asset, days]);
   async function copy() {
     const url = location.origin + '/analytics#' + asset + '-' + days;
     try {
       await navigator.clipboard.writeText(url);
+      track('Chart link copied', { asset, days });
       setFallback('');
       setMessage('Link copied. It opens the same rolling range.');
     } catch {
@@ -42,10 +55,12 @@ export default function ChartTools({
     setTimeout(() => URL.revokeObjectURL(file), 30000);
   }
   return (
-    <div className="chart-tools">
+    <div ref={tools} className="chart-tools">
       <div>
-        <button onClick={copy}>Copy chart link</button>
-        <button onClick={download}>Download CSV ↓</button>
+        <strong>
+          {asset === 'ratio' ? 'Which metal gained ground' : 'What shaped ' + asset + ' prices'}{' '}
+          over {days} days?
+        </strong>
         <a
           href={
             'https://www.reddit.com/r/Wallstreetsilver/search/?restrict_sr=1&q=' +
@@ -53,8 +68,12 @@ export default function ChartTools({
           }
           onClick={() => track('Chart discussion', { asset, days })}
         >
-          Browse WSS discussions ↗
+          Discuss {asset === 'ratio' ? 'the ratio' : asset} on Reddit ↗
         </a>
+      </div>
+      <div className="exports">
+        <button onClick={copy}>Copy chart link</button>
+        <button onClick={download}>Download CSV ↓</button>
       </div>
       <div role="status">{message}</div>
       {fallback && (

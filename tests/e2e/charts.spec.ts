@@ -25,7 +25,8 @@ test('community chart links preserve the range and export the displayed observat
   await expect(page.locator('.chart-tools a')).toHaveAttribute('href', /gold%20silver%20ratio/);
   const copy = await page.getByRole('button', { name: 'Copy chart link' }).boundingBox();
   const discuss = await page.locator('.chart-tools a').boundingBox();
-  expect(discuss!.y).toBeGreaterThanOrEqual(copy!.y + copy!.height);
+  expect(copy!.y).toBeGreaterThanOrEqual(discuss!.y + discuss!.height);
+  await expect(page.locator('.chart-tools strong')).toContainText('90 days');
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: /Download CSV/ }).click();
   const file = await pending;
@@ -70,4 +71,42 @@ test('chart retry, hash selection, ranges and keyboard inspection', async ({ pag
   await expect(page.locator('.summary strong')).toHaveText('92.17 : 1');
   await page.getByRole('button', { name: 'Silver', exact: true }).click();
   await expect(page.locator('.summary strong')).toHaveText('$30.00');
+});
+
+test('shared mobile chart exposes Reddit and counts visible tools and copies', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-write']);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.route('**/_vercel/insights/**', (r) => r.abort());
+  await page.addInitScript(() => {
+    Object.assign(window, {
+      va: (kind: string, payload: { name: string }) => {
+        if (kind === 'event') console.info('metric ' + payload.name);
+      },
+    });
+  });
+  const events: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.text().startsWith('metric ')) events.push(msg.text());
+  });
+  await page.route('**/api/history', (r) =>
+    r.fulfill({
+      json: [
+        { date: '2025-01-01', ratio: 74 },
+        { date: '2026-01-01', ratio: 82 },
+      ],
+    })
+  );
+  await page.goto('/analytics#ratio-365');
+  const discussion = page.locator('.chart-tools a');
+  await expect(discussion).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => events).toContain('metric Chart tools viewed');
+  await page.getByText('Copy chart link').click();
+  await expect.poll(() => events).toContain('metric Chart link copied');
+  await discussion.evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+  await discussion.click();
+  await expect.poll(() => events).toContain('metric Chart discussion');
+  expect(events.filter((x) => x === 'metric Chart tools viewed')).toHaveLength(1);
 });

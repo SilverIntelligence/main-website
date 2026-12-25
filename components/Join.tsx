@@ -9,7 +9,7 @@ export function Join({ short = false }) {
         track('Community click', { path: location.pathname, placement: short ? 'header' : 'body' })
       }
     >
-      {short ? 'Join community' : 'Join the community'} <span aria-hidden>↗</span>
+      {short ? 'Join community' : 'Join on Reddit'} <span aria-hidden>↗</span>
     </a>
   );
 }

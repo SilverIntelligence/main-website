@@ -23,3 +23,7 @@ Push to a feature branch for a Vercel preview. Production follows main.
 ## Historical charts
 
 The analytics page loads /api/history independently of /api/spot. Frankfurter daily USD rates are inverted to USD per troy ounce. Ratio points use matching dates only. Each range counts back 7, 30, 90 or 365 calendar days from the latest observation, inclusive of the baseline. Chart values are daily references, separate from intraday quotes. Use /analytics#silver, /analytics#gold and /analytics#ratio to link to a series.
+
+## Community measurement
+
+Use equal full weeks on either side of deployment, excluding release day and QA traffic. In Vercel Web Analytics compare Community click events per 100 visitors by device, then filter to research paths and use research visitors for that subset. Keep header and body placements separate. Compare Chart discussion and Chart link copied counts per 100 Chart tools viewed events by asset and days. A view counts once when the tools enter the viewport for a selection. Repeat selections can count again. Use unique visitors per event for a visitor-based rate when available. Copies count successful clipboard writes only. Neither a copy nor an outbound click establishes a post or membership. Missing historical events are unknown, never zero.

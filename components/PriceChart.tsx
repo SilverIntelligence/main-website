@@ -106,14 +106,14 @@ export default function PriceChart() {
       ) : !failed ? (
         <p>Loading daily prices…</p>
       ) : null}
+      {points.length > 1 && (
+        <ChartTools key={asset + days} asset={asset} days={days} points={points} />
+      )}
       <div className="source">
         Daily reference rates from <a href="https://frankfurter.dev/">Frankfurter ↗</a> ·{' '}
         {asset === 'ratio' ? 'Gold divided by silver on matching dates.' : 'USD per troy ounce.'}{' '}
         These can differ from live spot quotes.
       </div>
-      {points.length > 1 && (
-        <ChartTools key={asset + days} asset={asset} days={days} points={points} />
-      )}
     </section>
   );
 }
