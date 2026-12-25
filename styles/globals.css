@@ -594,3 +594,38 @@ main > .mx-auto {
 .source a {
   text-decoration: underline;
 }
+.chart-tools {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.chart-tools > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chart-tools button {
+  border: 1px solid #425469;
+  color: #edf3f8;
+}
+.chart-tools a {
+  margin-left: auto;
+  color: var(--metal);
+  padding: 10px 0;
+}
+.chart-tools a:hover {
+  text-decoration: underline;
+}
+.chart-tools [role='status']:not(:empty) {
+  margin-top: 12px;
+}
+@media (max-width: 620px) {
+  .chart-tools a {
+    margin: 0;
+  }
+  .chart-tools button {
+    min-height: 44px;
+    white-space: normal;
+  }
+}

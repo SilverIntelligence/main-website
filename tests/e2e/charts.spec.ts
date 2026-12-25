@@ -1,4 +1,37 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+test('community chart links preserve the range and export the displayed observations', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 375, height: 850 });
+  const rows = Array.from({ length: 100 }, (_, i) => ({
+    date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10),
+    ratio: i + 1,
+  }));
+  await page.route('**/api/history', (route) => route.fulfill({ json: rows }));
+  await page.goto('/community');
+  await page.locator('a[href="/analytics#ratio-30"]').click();
+  await expect(page.getByRole('slider')).toHaveAccessibleName('Gold / silver daily history');
+  await page.getByRole('button', { name: '3M' }).click();
+  await page.getByRole('button', { name: 'Copy chart link' }).click();
+  await expect(page.getByText(/Link copied/)).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toBe(new URL('/analytics#ratio-90', page.url()).href);
+  await page.goto('/community');
+  await page.goto(link);
+  await expect(page.getByRole('slider')).toHaveAttribute('aria-valuemax', '90');
+  await expect(page.locator('.chart-tools a')).toHaveAttribute('href', /gold%20silver%20ratio/);
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Download CSV/ }).click();
+  const file = await pending;
+  const csv = (await readFile(await file.path(), 'utf8')).split('\r\n');
+  expect(csv).toHaveLength(92);
+  expect(csv[0]).toBe('date,gold_to_silver_ratio,source');
+  expect(csv[1]).toBe('2026-01-10,10,Frankfurter');
+  expect(csv[91]).toBe('2026-04-10,100,Frankfurter');
+});
 test('chart retry, hash selection, ranges and keyboard inspection', async ({ page }) => {
   let failed = true;
   const rows = Array.from({ length: 366 }, (_, i) => ({

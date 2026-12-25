@@ -1,4 +1,5 @@
 import { Topics } from '@/components/Library';
+import Link from 'next/link';
 import { Join } from '@/components/Join';
 import { generateMetadata } from '@/lib/og';
 export const metadata = generateMetadata({
@@ -22,6 +23,20 @@ export default function Page() {
       </div>
       <h2>Find a discussion</h2>
       <Topics />
+      <h2>Start with a chart</h2>
+      <p>
+        What moved more this month, silver or gold? Compare the percentage changes over the same
+        dates. If the ratio rose, gold gained ground relative to silver, even if both prices fell.
+      </p>
+      <div className="actions">
+        <Link href="/analytics#silver-30">Silver ↗</Link>
+        <Link href="/analytics#gold-30">Gold ↗</Link>
+        <Link href="/analytics#ratio-30">Gold-to-silver ratio ↗</Link>
+      </div>
+      <p>
+        When you share a chart, include the dates and source. The link follows the latest data, so
+        download the CSV to keep the exact figures you used.
+      </p>
     </div>
   );
 }

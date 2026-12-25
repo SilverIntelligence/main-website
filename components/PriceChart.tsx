@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
 import { day, series, type Asset, type Observation, type Point } from '@/lib/history';
+import ChartTools from './ChartTools';
 const assets = { silver: 'Silver', gold: 'Gold', ratio: 'Gold / silver' };
 const ranges = [
   [7, '1W'],
@@ -25,11 +26,17 @@ export default function PriceChart() {
   const [rows, update] = useState<Observation[]>([]);
   const [failed, fail] = useState(false);
   const [attempt, retry] = useState(0);
+  function changeView(key: Asset, period: number) {
+    choose(key);
+    range(period);
+    window.history.replaceState(null, '', '#' + key + '-' + period);
+  }
   useEffect(() => {
     function selectHash() {
-      const id = location.hash.slice(1);
+      const [id, period] = location.hash.slice(1).split('-');
       if (id === 'silver' || id === 'gold' || id === 'ratio') {
         choose(id);
+        range(ranges.find(([n]) => String(n) === period)?.[0] ?? 30);
         document.getElementById('charts')?.scrollIntoView();
       }
     }
@@ -66,21 +73,14 @@ export default function PriceChart() {
       <div className="selectors">
         <div role="group" aria-label="Chart series">
           {(Object.keys(assets) as Asset[]).map((key) => (
-            <button
-              key={key}
-              aria-pressed={key === asset}
-              onClick={() => {
-                choose(key);
-                window.history.replaceState(null, '', '#' + key);
-              }}
-            >
+            <button key={key} aria-pressed={key === asset} onClick={() => changeView(key, days)}>
               {assets[key]}
             </button>
           ))}
         </div>
         <div role="group" aria-label="Chart range">
           {ranges.map(([n, label]) => (
-            <button key={n} aria-pressed={days === n} onClick={() => range(n)}>
+            <button key={n} aria-pressed={days === n} onClick={() => changeView(asset, n)}>
               {label}
             </button>
           ))}
@@ -111,6 +111,9 @@ export default function PriceChart() {
         {asset === 'ratio' ? 'Gold divided by silver on matching dates.' : 'USD per troy ounce.'}{' '}
         These can differ from live spot quotes.
       </div>
+      {points.length > 1 && (
+        <ChartTools key={asset + days} asset={asset} days={days} points={points} />
+      )}
     </section>
   );
 }
