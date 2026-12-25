@@ -1,3 +1,4 @@
+import { chartPath } from '@/lib/charts';
 import { useEffect, useRef } from 'react';
 import { useState } from 'react';
 import { track } from '@vercel/analytics';
@@ -29,7 +30,7 @@ export default function ChartTools({
     return () => observer.disconnect();
   }, [asset, days]);
   async function copy() {
-    const url = location.origin + '/analytics#' + asset + '-' + days;
+    const url = location.origin + chartPath(asset, days);
     try {
       await navigator.clipboard.writeText(url);
       track('Chart link copied', { asset, days });

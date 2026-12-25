@@ -22,7 +22,7 @@ Push to a feature branch for a Vercel preview. Production follows main.
 
 ## Historical charts
 
-The analytics page loads /api/history independently of /api/spot. Frankfurter daily USD rates are inverted to USD per troy ounce. Ratio points use matching dates only. Each range counts back 7, 30, 90 or 365 calendar days from the latest observation, inclusive of the baseline. Chart values are daily references, separate from intraday quotes. Use /analytics#silver, /analytics#gold and /analytics#ratio to link to a series.
+The analytics page loads /api/history independently of /api/spot. Frankfurter daily USD rates are inverted to USD per troy ounce. Ratio points use matching dates only. Each range counts back 7, 30, 90, 365 or 730 calendar days from the latest observation, inclusive of the baseline. Chart values are daily references, separate from intraday quotes. Shared links use /analytics/{silver,gold,ratio}/{7d,30d,90d,1y,2y} with a server-rendered PNG at /preview under each path. Previous fragments such as /analytics#ratio-365 remain valid.
 
 ## Community measurement
 

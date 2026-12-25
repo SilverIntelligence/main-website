@@ -1,3 +1,4 @@
+import { charts } from '@/lib/charts';
 import { MetadataRoute } from 'next';
 import { getAllSlugs } from '@/lib/mdx';
 
@@ -21,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/videos',
     '/learn',
     '/analytics',
+    ...charts.map((c) => c.path),
     '/about',
 
     '/contact',

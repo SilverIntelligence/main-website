@@ -1,14 +1,10 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
 import { day, series, type Asset, type Observation, type Point } from '@/lib/history';
+import Comparison from './Comparison';
 import ChartTools from './ChartTools';
 const assets = { silver: 'Silver', gold: 'Gold', ratio: 'Gold / silver' };
-const ranges = [
-  [7, '1W'],
-  [30, '1M'],
-  [90, '3M'],
-  [365, '1Y'],
-] as const;
+import { ranges, chartPath } from '@/lib/charts';
 const date = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
   month: 'short',
@@ -20,18 +16,26 @@ const number = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 2,
 });
 
-export default function PriceChart() {
-  const [asset, choose] = useState<Asset>('silver');
-  const [days, range] = useState(30);
+export default function PriceChart({ initial, period = 30 }: { initial?: Asset; period?: number }) {
+  const [asset, choose] = useState<Asset>(initial ?? 'silver');
+  const [days, range] = useState(period);
   const [rows, update] = useState<Observation[]>([]);
   const [failed, fail] = useState(false);
   const [attempt, retry] = useState(0);
   function changeView(key: Asset, period: number) {
+    if (initial) {
+      window.location.assign(chartPath(key, period));
+      return;
+    }
     choose(key);
     range(period);
     window.history.replaceState(null, '', '#' + key + '-' + period);
   }
   useEffect(() => {
+    if (initial) {
+      document.getElementById('charts')?.scrollIntoView();
+      return;
+    }
     function selectHash() {
       const [id, period] = location.hash.slice(1).split('-');
       if (id === 'silver' || id === 'gold' || id === 'ratio') {
@@ -43,7 +47,7 @@ export default function PriceChart() {
     selectHash();
     window.addEventListener('hashchange', selectHash);
     return () => window.removeEventListener('hashchange', selectHash);
-  }, []);
+  }, [initial]);
   useEffect(() => {
     let active = true;
     async function load() {
@@ -114,6 +118,12 @@ export default function PriceChart() {
         {asset === 'ratio' ? 'Gold divided by silver on matching dates.' : 'USD per troy ounce.'}{' '}
         These can differ from live spot quotes.
       </div>
+      {points.length > 1 && (
+        <details className="compare">
+          <summary>Compare silver and gold over {days} days</summary>
+          <Comparison rows={rows} days={days} />
+        </details>
+      )}
     </section>
   );
 }

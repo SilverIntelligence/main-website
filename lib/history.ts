@@ -21,7 +21,7 @@ export function observations(input: unknown, now: number): Observation[] {
     if (
       !Number.isFinite(t) ||
       t > now ||
-      t < now - 375 * day ||
+      t < now - 740 * day ||
       new Date(t).toISOString().slice(0, 10) !== r.date
     )
       continue;
@@ -43,4 +43,18 @@ export function series(rows: Observation[], asset: Asset, days: number): Point[]
       value = row[asset];
     return time >= start && value && Number.isFinite(value) ? [{ time, value }] : [];
   });
+}
+
+export function comparison(rows: Observation[], days: number) {
+  const paired = rows.filter((r): r is Required<Observation> =>
+    Boolean(r.silver && r.gold && r.ratio)
+  );
+  const end = rows.at(-1);
+  if (!end) return;
+  const range = paired.filter((r) => Date.parse(end.date) - Date.parse(r.date) <= days * day);
+  if (range.length < 2) return;
+  const first = range[0],
+    last = range[range.length - 1];
+  const change = (asset: Asset) => 100 * (last[asset] / first[asset] - 1);
+  return { first, last, change };
 }

@@ -18,7 +18,7 @@ test('community chart links preserve the range and export the displayed observat
   await page.getByRole('button', { name: 'Copy chart link' }).click();
   await expect(page.getByText(/Link copied/)).toBeVisible();
   const link = await page.evaluate(() => navigator.clipboard.readText());
-  expect(link).toBe(new URL('/analytics#ratio-90', page.url()).href);
+  expect(link).toBe(new URL('/analytics/ratio/90d', page.url()).href);
   await page.goto('/community');
   await page.goto(link);
   await expect(page.getByRole('slider')).toHaveAttribute('aria-valuemax', '90');
@@ -109,4 +109,22 @@ test('shared mobile chart exposes Reddit and counts visible tools and copies', a
   await discussion.click();
   await expect.poll(() => events).toContain('metric Chart discussion');
   expect(events.filter((x) => x === 'metric Chart tools viewed')).toHaveLength(1);
+});
+
+test('chart previews are public images and invalid ranges return 404', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/analytics/gold/2y');
+  await expect(page.locator('h1')).toContainText('Gold price');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    'content',
+    /gold\/2y\/preview$/
+  );
+  const image = await request.get('/analytics/gold/2y/preview');
+  expect(image.headers()['content-type']).toContain('image/png');
+  const bytes = await image.body();
+  expect(bytes.readUInt32BE(16)).toBe(1200);
+  expect(bytes.readUInt32BE(20)).toBe(630);
+  expect((await request.get('/analytics/gold/8d')).status()).toBe(404);
 });
