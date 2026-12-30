@@ -20,7 +20,7 @@ test('published pages', async ({ page, request }) => {
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)];
   expect(urls.length).toBeGreaterThan(14);
   for (const [, url] of urls) {
-    expect(new URL(url).host).toBe('www.wallstreetsilver.app');
+    expect(new URL(url).origin).toBe('https://www.wallstreetsilver.app');
     const path = new URL(url).pathname;
     expect((await page.goto(path))?.status(), path).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -82,4 +82,16 @@ test('briefing and field guide lead to the relevant charts and discussion', asyn
   await page.goto('/research/market-data');
   await page.locator('a[href="/videos#markets"]').click();
   await expect(page.locator('#markets')).toBeInViewport();
+});
+
+test('research metadata and RSS use the public origin', async ({ page, request }) => {
+  const origin = 'https://www.wallstreetsilver.app';
+  const path = '/research/market-data';
+  await page.goto(path);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', origin + path);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', origin + path);
+  const feed = await (await request.get('/feed.xml')).text();
+  const links = Array.from(feed.matchAll(/<link>(.*?)<\/link>/g), (m) => m[1]);
+  expect(links).toContain(origin + path);
+  for (const link of links) expect(new URL(link).origin).toBe(origin);
 });
