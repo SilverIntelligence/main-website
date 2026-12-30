@@ -31,3 +31,12 @@ export function reading(slug: string) {
     }
   );
 }
+
+export function checkReadings(slugs: string[]) {
+  const orphans = Object.keys(readings).filter((key) => !slugs.includes(key));
+  if (orphans.length)
+    throw new Error('lib/reading.ts references missing research: ' + orphans.join(', '));
+  const generic = slugs.filter((slug) => !Object.hasOwn(readings, slug));
+  if (generic.length)
+    console.warn('Review generic research prompts in lib/reading.ts: ' + generic.join(', '));
+}

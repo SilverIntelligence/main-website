@@ -95,3 +95,22 @@ test('research metadata and RSS use the public origin', async ({ page, request }
   expect(links).toContain(origin + path);
   for (const link of links) expect(new URL(link).origin).toBe(origin);
 });
+
+test('newest research reaches every publishing surface', async ({ page, request }) => {
+  const { getAllMdxFiles } = await import('../../lib/content');
+  const [latest, other] = await getAllMdxFiles('research');
+  const path = '/research/' + latest.slug;
+  for (const route of ['/', '/research', '/research/' + other.slug]) {
+    await page.goto(route);
+    await expect(page.locator('a.row[href="' + path + '"] h3')).toHaveText(latest.metadata.title);
+  }
+  for (const [route, tag] of [
+    ['/feed.xml', 'link'],
+    ['/sitemap.xml', 'loc'],
+  ]) {
+    const xml = await (await request.get(route)).text();
+    expect(xml).toContain(
+      '<' + tag + '>https://www.wallstreetsilver.app' + path + '</' + tag + '>'
+    );
+  }
+});
