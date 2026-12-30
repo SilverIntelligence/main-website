@@ -33,3 +33,7 @@ export async function positions() {
   }
   return [];
 }
+
+export function isArchived(date: string, now = Date.now()) {
+  return now - Date.parse(date) > 10 * 86400000;
+}

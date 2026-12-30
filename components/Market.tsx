@@ -1,4 +1,4 @@
-import { positions, source } from '@/lib/positions';
+import { positions, source, isArchived } from '@/lib/positions';
 import Link from 'next/link';
 export default async function Market({ history = false }) {
   const rows = await positions();
@@ -23,7 +23,7 @@ export default async function Market({ history = false }) {
           </div>
           <p>
             Contracts as of {now.date} · Change since {prev.date}
-            {Date.now() - Date.parse(now.date) > 10 * 86400000 ? ' · Archived data' : ''}
+            {isArchived(now.date) ? ' · Archived data' : ''}
           </p>
           {history ? (
             <>
