@@ -71,9 +71,9 @@ export default function StatusPage() {
             For real-time updates and historical uptime data, visit our external status page.
           </p>
           <p className="mt-4 text-sm text-gray-500">
-            Status page integration coming soon. Subscribe to updates via{' '}
+            Status page integration coming soon. Send questions through the{' '}
             <a href="/contact" className="font-medium text-gray-900 hover:underline">
-              contact form
+              contact page
             </a>
             .
           </p>

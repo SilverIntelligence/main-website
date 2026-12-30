@@ -114,3 +114,12 @@ test('newest research reaches every publishing surface', async ({ page, request 
     );
   }
 });
+
+test('contact links directly to email', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.getByRole('link', { name: 'admin@wallstreetsilver.app' })).toHaveAttribute(
+    'href',
+    'mailto:admin@wallstreetsilver.app'
+  );
+  await expect(page.locator('main form')).toHaveCount(0);
+});

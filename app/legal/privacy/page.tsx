@@ -113,7 +113,7 @@ export default function PrivacyPage() {
         <h2>Contact Us</h2>
         <p>
           If you have questions about this Privacy Policy, please contact us through our{' '}
-          <a href="/contact">contact form</a>.
+          <a href="/contact">contact page</a>.
         </p>
       </article>
     </div>

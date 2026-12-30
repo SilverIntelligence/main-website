@@ -177,7 +177,7 @@ export default function PressPage() {
                 <p className="text-sm">
                   <strong>General Contact:</strong>{' '}
                   <Link href="/contact" className="text-gray-900 hover:underline">
-                    Contact Form
+                    Contact Page
                   </Link>
                 </p>
                 <p className="text-sm">

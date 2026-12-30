@@ -143,7 +143,7 @@ export default function TermsPage() {
         <h2>Contact Information</h2>
         <p>
           For questions about these Terms, please contact us through our{' '}
-          <a href="/contact">contact form</a>.
+          <a href="/contact">contact page</a>.
         </p>
       </article>
     </div>

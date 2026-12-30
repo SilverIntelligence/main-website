@@ -88,7 +88,7 @@ Examples:
 
 ```
 feat(docs): add API authentication guide
-fix(contact): resolve rate limiting issue
+fix(contact): correct the email link
 docs(readme): update installation instructions
 ```
 
@@ -122,8 +122,7 @@ Familiarize yourself with the project structure:
 ### Setup
 
 ```bash
-npm install
-cp .env.example .env
+npm ci
 npm run dev
 ```
 
@@ -172,7 +171,7 @@ npm run start
 
 - Join our [GitHub Discussions](https://github.com/SilverIntelligence/discussions)
 - Read the [documentation](https://developers.wallstreetsilver.com/docs)
-- Contact us via the [contact form](https://developers.wallstreetsilver.com/contact)
+- Contact us via the [contact page](https://www.wallstreetsilver.app/contact)
 
 ## License
 
