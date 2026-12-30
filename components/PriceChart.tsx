@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { day, series, type Asset, type Observation, type Point } from '@/lib/history';
+import { day, series, type Asset, type Point } from '@/lib/history';
 import Comparison from './Comparison';
 import ChartTools from './ChartTools';
 const assets = { silver: 'Silver', gold: 'Gold', ratio: 'Gold / silver' };
-import { ranges, chartPath } from '@/lib/charts';
+import { usePriceHistory } from './usePriceHistory';
+import { ranges, chartPath, parseChartHash } from '@/lib/charts';
 const date = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
   month: 'short',
@@ -27,9 +28,7 @@ export default function PriceChart({ selection }: { selection?: { asset: Asset; 
   const [local, setLocal] = useState<{ asset: Asset; days: number }>({ asset: 'silver', days: 30 });
   const { asset, days } = selection ?? local;
   const shared = Boolean(selection);
-  const [rows, update] = useState<Observation[]>([]);
-  const [failed, fail] = useState(false);
-  const [attempt, retry] = useState(0);
+  const { rows, failed, retry } = usePriceHistory();
   function changeView(key: Asset, period: number) {
     if (shared) {
       router.push(chartPath(key, period), { scroll: false });
@@ -44,9 +43,9 @@ export default function PriceChart({ selection }: { selection?: { asset: Asset; 
       return;
     }
     function selectHash() {
-      const [id, period] = location.hash.slice(1).split('-');
-      if (id === 'silver' || id === 'gold' || id === 'ratio') {
-        setLocal({ asset: id, days: ranges.find(([n]) => String(n) === period)?.[0] ?? 30 });
+      const next = parseChartHash(location.hash);
+      if (next) {
+        setLocal(next);
         document.getElementById('charts')?.scrollIntoView();
       }
     }
@@ -54,29 +53,6 @@ export default function PriceChart({ selection }: { selection?: { asset: Asset; 
     window.addEventListener('hashchange', selectHash);
     return () => window.removeEventListener('hashchange', selectHash);
   }, [shared]);
-  useEffect(() => {
-    let active = true;
-    async function load() {
-      try {
-        const response = await fetch('/api/history', { signal: AbortSignal.timeout(12000) });
-        if (!response.ok) throw Error();
-        const result = await response.json();
-        if (!Array.isArray(result) || !result.length) throw Error();
-        if (active) {
-          update(result);
-          fail(false);
-        }
-      } catch {
-        if (active) fail(true);
-      }
-    }
-    void load();
-    const id = setInterval(load, 3600000);
-    return () => {
-      active = false;
-      clearInterval(id);
-    };
-  }, [attempt]);
   const points = series(rows, asset, days);
   return (
     <section className={'history ' + asset} aria-label="Price history" id="charts">
@@ -99,14 +75,7 @@ export default function PriceChart({ selection }: { selection?: { asset: Asset; 
       {failed && (
         <div role="status">
           History unavailable. {rows.length > 0 ? 'Showing the last download. ' : ''}
-          <button
-            onClick={() => {
-              fail(false);
-              retry(attempt + 1);
-            }}
-          >
-            Retry
-          </button>
+          <button onClick={retry}>Retry</button>
         </div>
       )}
       {points.length > 1 ? (

@@ -179,3 +179,28 @@ test('shared chart keeps keyboard focus and data through navigation', async ({ p
   await expect(page.getByRole('slider')).toHaveAccessibleName('Gold daily history');
   expect(loads).toBe(1);
 });
+
+test('an hourly outage keeps the last chart until retry succeeds', async ({ page }) => {
+  await page.clock.install();
+  let loads = 0;
+  await page.route('**/api/history', (route) => {
+    loads++;
+    if (loads === 2) return route.fulfill({ status: 503, json: [] });
+    return route.fulfill({
+      json: [
+        { date: '2026-01-01', silver: 29 },
+        { date: '2026-01-02', silver: loads === 1 ? 30 : 31 },
+      ],
+    });
+  });
+  await page.goto('/analytics/silver/30d');
+  const price = page.locator('.summary strong');
+  await expect(price).toHaveText('$30.00');
+  await page.clock.fastForward(3600000);
+  await expect(page.getByText(/Showing the last download/)).toBeVisible();
+  await expect(price).toHaveText('$30.00');
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(price).toHaveText('$31.00');
+  await expect(page.getByText(/Showing the last download/)).toHaveCount(0);
+  expect(loads).toBe(3);
+});

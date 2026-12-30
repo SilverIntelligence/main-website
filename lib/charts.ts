@@ -22,3 +22,9 @@ export const charts = (Object.keys(titles) as Asset[]).flatMap((asset) =>
     };
   })
 );
+
+export function parseChartHash(hash: string): { asset: Asset; days: number } | null {
+  const [asset, period] = hash.slice(1).split('-');
+  if (asset !== 'silver' && asset !== 'gold' && asset !== 'ratio') return null;
+  return { asset, days: ranges.find(([n]) => String(n) === period)?.[0] ?? 30 };
+}
