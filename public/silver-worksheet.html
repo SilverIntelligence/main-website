@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Silver purchase worksheet · Wall Street Silver</title>
+    <style>
+      body {
+        max-width: 960px;
+        padding: 4vw;
+        margin: auto;
+        font: 16px/1.5 system-ui;
+        color: #142637;
+        background: #f3f6fa;
+      }
+      small {
+        color: #27566b;
+        letter-spacing: 0.12em;
+      }
+      h1 {
+        letter-spacing: -0.04em;
+        margin: 0.25em 0;
+      }
+      fieldset {
+        border: 1px solid #bdcedb;
+        margin: 16px 0;
+        background: white;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+        gap: 12px;
+        padding: 16px;
+        break-inside: avoid;
+      }
+      legend {
+        font-weight: bold;
+      }
+      label {
+        font-size: 14px;
+      }
+      input,
+      button {
+        font: inherit;
+        border: 1px solid #637e92;
+        border-radius: 4px;
+        padding: 9px;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        display: block;
+        margin-top: 5px;
+      }
+      button,
+      output {
+        background: #10283d;
+        color: white;
+      }
+      button {
+        cursor: pointer;
+        margin: 0 6px 8px 0;
+      }
+      output {
+        display: block;
+        padding: 18px;
+        font-size: 19px;
+        margin: 20px 0;
+      }
+      @media print {
+        button {
+          display: none;
+        }
+        body,
+        output {
+          background: white;
+          color: black;
+        }
+        input {
+          border: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <small>WALL STREET SILVER / PERSONAL RECORD</small>
+    <h1>Silver purchase worksheet</h1>
+    <p>
+      Use one row per order. Include shipping, fees and tax in the total. Enter the weight of pure
+      silver in the whole order. All values are USD. This file works offline and does not save
+      entries. Print or save a PDF before closing.
+    </p>
+    <div id="orders"></div>
+    <button id="add">Add order</button><button id="print">Print or save PDF</button>
+    <output id="summary">Enter an order to see your weighted average.</output>
+    <h2>Worked example</h2>
+    <p>
+      Two fine troy ounces for $70 and eight for $250 cost $320 in total. Divide by ten ounces to
+      get $32 per ounce. With spot at $30 on both dates, the combined premium is $20.
+    </p>
+    <template id="order"
+      ><fieldset>
+        <legend></legend>
+        <label>Purchase date<input type="date" /></label
+        ><label>Fine troy oz<input type="number" min="0" step="any" /></label
+        ><label>Total paid ($)<input type="number" min="0" step=".01" /></label
+        ><label>Spot per oz (optional)<input type="number" min="0" step="any" /></label>
+        <button>Remove</button>
+      </fieldset></template
+    >
+    <script>
+      const list = document.querySelector('#orders'),
+        summary = document.querySelector('#summary');
+      const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+      function calculate() {
+        let paid = 0,
+          weight = 0,
+          metal = 0,
+          complete = true;
+        for (const row of list.children) {
+          const [date, oz, total, spot] = row.querySelectorAll('input');
+          if (![date, oz, total, spot].some((i) => i.value || i.validity.badInput)) continue;
+          if (
+            !(oz.valueAsNumber > 0 && total.valueAsNumber > 0 && total.validity.valid) ||
+            spot.validity.badInput ||
+            (spot.value && !(spot.valueAsNumber > 0))
+          ) {
+            summary.textContent =
+              'Use positive ounces and a total in dollars and cents for every started order. Supply a positive spot or leave it blank.';
+            return;
+          }
+          paid += Math.round(total.valueAsNumber * 100);
+          weight += oz.valueAsNumber;
+          if (spot.value) metal += spot.valueAsNumber * oz.valueAsNumber;
+          else complete = false;
+        }
+        summary.textContent = weight
+          ? dollars.format(paid / 100) +
+            ' paid · ' +
+            Number(weight.toFixed(8)) +
+            ' fine troy oz · ' +
+            dollars.format(paid / 100 / weight) +
+            ' per ounce' +
+            (complete ? ' · Total premium ' + dollars.format(paid / 100 - metal) : '')
+          : 'Enter an order to see your weighted average.';
+      }
+      let count = 0;
+      function add() {
+        const row = document.querySelector('#order').content.firstElementChild.cloneNode(true);
+        row.querySelector('legend').textContent = 'Order ' + ++count;
+        row.querySelector('button').onclick = () => {
+          row.remove();
+          calculate();
+        };
+        list.append(row);
+      }
+      list.oninput = calculate;
+      document.querySelector('#add').onclick = add;
+      document.querySelector('#print').onclick = () => window.print();
+      add();
+      add();
+    </script>
+  </body>
+</html>

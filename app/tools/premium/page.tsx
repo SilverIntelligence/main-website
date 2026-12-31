@@ -18,6 +18,14 @@ export default function Page() {
       </p>
       <Offers />
       <Pricing />
+      <h2>Track your purchases privately</h2>
+      <p>
+        Calculate weighted cost per ounce and total premium offline. Open the downloaded file in
+        your browser and print or save a PDF before closing.
+      </p>
+      <a download href="/silver-worksheet.html">
+        Download blank worksheet (HTML) ↓
+      </a>
     </div>
   );
 }

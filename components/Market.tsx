@@ -12,7 +12,7 @@ export default async function Market({ history = false, compact = false }) {
           <>
             <p>Weekly change in non-commercial net</p>
             <strong className={now.net >= prev.net ? 'up' : 'down'}>
-              {now.net > prev.net ? '+' : ''}
+              {now.net > prev.net ? 'Up +' : now.net < prev.net ? 'Down ' : 'Flat '}
               {format(now.net - prev.net)} contracts
             </strong>
             <p>
@@ -68,29 +68,6 @@ export default async function Market({ history = false, compact = false }) {
                         (Math.abs(r.net) * 68) /
                         Math.max(1, ...rows.map((row) => Math.abs(row.net)));
                       const width = 600 / rows.length;
-                      if (compact)
-                        return (
-                          <section className="weekly">
-                            <h2>Silver futures</h2>
-                            {now ? (
-                              <>
-                                <p>Weekly change in non-commercial net</p>
-                                <strong className={now.net >= prev.net ? 'up' : 'down'}>
-                                  {now.net > prev.net ? '+' : ''}
-                                  {format(now.net - prev.net)} contracts
-                                </strong>
-                                <p>
-                                  {prev.date} → {now.date}{' '}
-                                  {isArchived(now.date) ? ' · Archived' : ''}
-                                </p>
-                              </>
-                            ) : (
-                              <p>Position data unavailable.</p>
-                            )}
-                            <a href={source}>CFTC ↗</a> ·{' '}
-                            <Link href="/analytics#positions">Weekly history →</Link>
-                          </section>
-                        );
                       return (
                         <rect
                           key={r.date}

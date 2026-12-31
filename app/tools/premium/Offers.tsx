@@ -34,9 +34,6 @@ export default function Offers() {
   }
   useEffect(() => {
     void refresh();
-    return () => {
-      version.current++;
-    };
   }, []);
   const results = offers.map((o) => cost(o, Number(spot)));
   const [a, b] = results;
@@ -103,7 +100,7 @@ export default function Offers() {
                 <dl>
                   {[
                     ['Total paid', usd.format(result.total)],
-                    ['Fine troy ounces', String(result.ounces)],
+                    ['Fine troy ounces', String(Number(result.ounces.toPrecision(12)))],
                     ['Cost per ounce', usd.format(result.unit)],
                     [
                       'Premium per ounce',

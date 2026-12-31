@@ -31,3 +31,17 @@ Use equal full weeks on either side of deployment, excluding release day and QA 
 ## Weekly briefing
 
 Review the linked discussion, question and editorial date in app/briefing/page.tsx each week. The price and report sections refresh independently. Check both date ranges and sources before featuring a question. Keep publication manual. Add topic links for new research in lib/reading.ts.
+
+## Market dashboard and comparison tools
+
+The homepage uses a single history request across ranges. Spot updates independently. Keep the homepage question aligned with the manual weekly briefing. The calculator at /tools/premium freezes one fresh quote for both offers until the visitor explicitly refreshes it or edits it. The downloaded HTML worksheet runs locally, makes no network requests and has no persistence. Print to PDF to retain a copy.
+
+### Release measurement
+
+Use the last two complete Monday–Sunday weeks before release and the first two complete weeks after it, excluding deployment day and QA. In Vercel Web Analytics filter to production, then split by mobile and desktop.
+
+- For /, record visitors and Community click events by placement, then calculate clicks per 100 visitors. Compare with Full chart opened events per 100 visitors. Only the selected range in days accompanies that event. The new chart event has no pre-release baseline.
+- For /tools/premium, divide Offers compared events by page views. The event fires once on the first valid pair per mounted calculator. No prices, weights or order details accompany it. Repeat visits can count again. Do not infer purchases.
+- Check whether chart use coincides with falling community engagement before extending the dashboard. Compare actual device-level layout and load performance alongside click rates.
+
+Keep the offline worksheet for now. A hosted portfolio introduces storage and account recovery for sensitive holdings. Revisit it only if repeat worksheet users request cross-device access and a privacy review supports it. Consider another feed only after confirming redistribution rights, freshness guarantees, outage behavior and a like-for-like unit and timestamp comparison. A futures feed would also need contract-month and rollover labels. Existing positioning data cannot supply that price.

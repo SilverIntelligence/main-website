@@ -865,10 +865,7 @@ main > .mx-auto {
     text-align: left;
   }
   .leadprice br {
-    display: none;
-  }
-  .leadprice a + a {
-    margin-left: 10px;
+    display: block;
   }
   .mini {
     padding: 14px;
@@ -1038,4 +1035,20 @@ main > .mx-auto {
   font-weight: 600;
   color: white;
   margin: 12px 0 4px;
+}
+
+.leadprice a,
+.tools a,
+.pricing a,
+.weekly a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.leadprice .ticker {
+  min-height: 102px;
+}
+@media (max-width: 620px) {
+  .leadprice .ticker {
+    min-height: 88px;
+  }
 }
