@@ -699,3 +699,223 @@ main > .mx-auto {
   grid-column: 1/-1;
   width: min(100%, 780px);
 }
+
+.front {
+  padding: 28px 0 80px;
+}
+.front h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  letter-spacing: -0.05em;
+  margin-bottom: 18px;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.desk small,
+.offerlink small {
+  color: #abc3d8;
+  letter-spacing: 0.07em;
+  font:
+    500 12px 'IBM Plex Mono',
+    monospace;
+  text-transform: uppercase;
+}
+.leadprice,
+.chartfoot,
+.offerlink,
+.bench {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.leadprice,
+.bench,
+.weekly,
+.chartfoot,
+.question {
+  font-size: 14px;
+  color: var(--muted);
+}
+.desk a:not(.join),
+.offerlink b {
+  color: var(--gold);
+}
+.desk a:hover,
+.offerlink:hover b {
+  text-decoration: underline;
+}
+.ticker strong,
+.bench strong,
+.weekly strong {
+  display: block;
+  font: 600 26px/1.3 var(--display);
+  letter-spacing: -0.04em;
+}
+.ticker strong,
+.bench strong {
+  color: #f4f8fc;
+}
+.leadprice strong {
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1.1;
+}
+.leadprice > div + div {
+  text-align: right;
+}
+.mini {
+  --metal: #70d7eb;
+  margin-top: 18px;
+  border-radius: 8px;
+  min-height: 390px;
+  padding: 20px 24px;
+}
+.desk h2,
+.offerlink h2 {
+  color: white;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  margin: 0;
+  line-height: 1.2;
+}
+.mini .plot {
+  height: 200px;
+  margin-top: 22px;
+}
+.mini .summary {
+  margin: 12px 0;
+}
+.mini .summary strong {
+  font-size: 24px;
+}
+.mini button {
+  padding: 7px 12px;
+}
+.chartfoot {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.desk aside {
+  border-left: 1px solid var(--line);
+  padding-left: 26px;
+}
+.bench {
+  padding: 0 0 20px;
+  align-items: flex-start;
+}
+.bench time {
+  display: block;
+  max-width: 150px;
+  font-size: 12px;
+}
+.weekly,
+.question {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+.weekly p,
+.question h2 {
+  margin: 10px 0;
+}
+.desk .question h2 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+.question .join {
+  width: fit-content;
+  margin-top: 20px;
+}
+.offerlink {
+  margin-top: 28px;
+  background: linear-gradient(110deg, #162636, #101922);
+  padding: 22px 26px;
+  border-left: 3px solid var(--gold);
+  color: var(--muted);
+}
+.offerlink h2 {
+  margin: 6px 0;
+}
+@media (max-width: 900px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .desk aside {
+    border: none;
+    padding: 0;
+  }
+}
+@media (max-width: 620px) {
+  .front {
+    padding-top: 16px;
+  }
+  .front h1 {
+    margin-bottom: 8px;
+  }
+  .leadprice {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .leadprice > div + div {
+    text-align: left;
+  }
+  .leadprice br {
+    display: none;
+  }
+  .leadprice a + a {
+    margin-left: 10px;
+  }
+  .mini {
+    padding: 14px;
+    min-height: 330px;
+    margin-top: 12px;
+  }
+  .mini .plot {
+    height: 150px;
+  }
+  .mini .summary {
+    font-size: 12px;
+  }
+  .mini h2 {
+    font-size: 17px;
+  }
+  .mini button {
+    padding: 6px 9px;
+  }
+  .mini .extremes {
+    font-size: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .top .join {
+    display: flex;
+    font-size: 12px;
+    padding: 7px;
+    gap: 3px;
+  }
+  .top .brand {
+    gap: 5px;
+  }
+  .top .bar {
+    gap: 6px;
+  }
+  .top .menu {
+    order: 3;
+  }
+  .top .join span {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .top .brand {
+    font-size: 15px;
+  }
+  .top .join {
+    font-size: 11px;
+  }
+}

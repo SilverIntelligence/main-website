@@ -14,7 +14,7 @@ export default function Page() {
     <div className="wrap reading">
       <small>Wall Street Silver</small>
       <h1>Silver analytics</h1>
-      <Spot calculator />
+      <Spot />
       <h2>Silver futures positioning</h2>
       <Market history />
       <div className="actions">
