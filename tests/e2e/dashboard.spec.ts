@@ -128,3 +128,37 @@ test('dashboard and comparison events expose no purchase inputs', async ({ page 
   expect(JSON.parse(events[1]).data ?? {}).toEqual({});
   expect(new URL(page.url()).search).toBe('');
 });
+
+for (const width of [375, 1280])
+  test('delayed market feeds keep chart links stable at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    let release!: () => void;
+    const wait = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/api/history', async (r) => {
+      await wait;
+      return r.fulfill({
+        json: [
+          { date: '2026-12-01', silver: 40 },
+          { date: '2026-12-30', silver: 42 },
+        ],
+      });
+    });
+    await page.route('**/api/spot', async (r) => {
+      await wait;
+      const updatedAt = new Date().toISOString();
+      return r.fulfill({
+        json: { XAG: { price: 41, updatedAt }, XAU: { price: 3600, updatedAt } },
+      });
+    });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const link = page.getByRole('link', { name: /Full chart/ });
+    const before = await link.boundingBox();
+    release();
+    await expect(page.getByRole('slider')).toBeVisible();
+    await expect(page.locator('.leadprice time')).toBeVisible();
+    const after = await link.boundingBox();
+    expect(Math.abs(after!.y - before!.y)).toBeLessThan(12);
+  });

@@ -771,7 +771,9 @@ main > .mx-auto {
   --metal: #70d7eb;
   margin-top: 18px;
   border-radius: 8px;
-  min-height: 390px;
+  min-height: 536px;
+  display: flex;
+  flex-direction: column;
   padding: 20px 24px;
 }
 .desk h2,
@@ -796,7 +798,7 @@ main > .mx-auto {
   padding: 7px 12px;
 }
 .chartfoot {
-  margin-top: 14px;
+  margin-top: auto;
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
@@ -869,7 +871,7 @@ main > .mx-auto {
   }
   .mini {
     padding: 14px;
-    min-height: 330px;
+    min-height: 506px;
     margin-top: 12px;
   }
   .mini .plot {
@@ -1050,5 +1052,20 @@ main > .mx-auto {
 @media (max-width: 620px) {
   .leadprice .ticker {
     min-height: 88px;
+  }
+}
+
+.mini .extremes {
+  margin-bottom: 14px;
+}
+.bench .ticker {
+  min-height: 96px;
+}
+.leadprice .ticker {
+  min-width: min(235px, 100%);
+}
+@media (max-width: 620px) {
+  .leadprice .ticker {
+    width: 100%;
   }
 }
