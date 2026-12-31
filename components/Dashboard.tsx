@@ -1,4 +1,5 @@
 'use client';
+import Pricing from '@/components/Pricing';
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { track } from '@vercel/analytics';
@@ -83,6 +84,7 @@ export default function Dashboard({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </section>
+        <Pricing />
       </div>
       <aside>
         <div className="bench">

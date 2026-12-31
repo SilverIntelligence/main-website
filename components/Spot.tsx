@@ -1,4 +1,5 @@
 'use client';
+import Pricing from '@/components/Pricing';
 import { useSpot } from './useSpot';
 import Link from 'next/link';
 import { current } from '@/lib/spot';
@@ -45,6 +46,7 @@ export default function Spot() {
   return (
     <>
       {content}
+      <Pricing />
       <PriceChart />
       <h2>Gold-to-silver ratio</h2>
       <Ratio pair={pair} />

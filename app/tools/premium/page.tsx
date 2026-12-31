@@ -1,3 +1,4 @@
+import Pricing from '@/components/Pricing';
 import { generateMetadata } from '@/lib/og';
 import Offers from './Offers';
 export const metadata = generateMetadata({
@@ -16,6 +17,7 @@ export default function Page() {
         fees once per order. Leave optional costs blank for zero.
       </p>
       <Offers />
+      <Pricing />
     </div>
   );
 }

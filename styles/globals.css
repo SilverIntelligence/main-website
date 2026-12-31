@@ -1024,3 +1024,18 @@ main > .mx-auto {
     gap: 10px;
   }
 }
+.pricing {
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.pricing summary {
+  color: #b4e7f3;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.pricing dt {
+  font-weight: 600;
+  color: white;
+  margin: 12px 0 4px;
+}
