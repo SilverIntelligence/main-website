@@ -18,6 +18,7 @@ export default function Page() {
         weight, currency and time.
       </p>
       <div className="actions">
+        <Link href="/tools/premium">Compare dealer offers →</Link>
         <Link href="/learn/gold-silver-ratio">Gold-to-silver ratio →</Link>
         <Link href="/learn/silver-futures">Futures positioning →</Link>
         <Link href="/briefing">Weekly briefing →</Link>

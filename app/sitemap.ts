@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/community',
     '/videos',
     '/learn',
+    '/tools/premium',
     '/learn/gold-silver-ratio',
     '/learn/silver-futures',
     '/briefing',
